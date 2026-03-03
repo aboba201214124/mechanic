@@ -26,7 +26,7 @@
             @endguest
             @auth
                     <a href="/logout"><button class="btn btn-dark">Выйти</button></a>
-                    <a href="/cart"><button class="btn btn-dark">Корзина</button></a>
+                    <a href="/cart"><button class="btn btn-dark">Корзина ({{\App\Services\CartServices::count()['count']}})</button></a>
                     <a href="/profile"><button class="btn btn-dark">Профиль</button></a>
                 @endauth
         </div>

@@ -4,7 +4,8 @@
 @endsection
 @section('content')
     <h2>Оформление заказа</h2>
-    <form action="/application/create" method="post">
+    <form action="/order/create" method="post">
+        @csrf
         <div class="mb-3">
             <input type="text" class="form-control" placeholder="Имя" name="name" required>
         </div>

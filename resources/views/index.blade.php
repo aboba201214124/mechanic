@@ -3,7 +3,7 @@
 <title>Главная</title>
 @endsection
 @section('content')
-    Марки авто
+    <h2>Категории запчастей</h2>
     <div class="container">
         <div class="row">
             @foreach($parts as $part)
@@ -13,7 +13,8 @@
             @endforeach
         </div>
     </div>
-    <form action="">
+    <form action="/application/create" method="post">
+        @csrf
         <h2>Подбор запчастей экспертом</h2>
         <p>Менеджер свяжется с Вами через 15 минут</p>
         <div class="mb-3">
@@ -29,27 +30,26 @@
         </div>
         <div class="mb-3">
             <label for="" class="form-label">Год выпуска</label>
-            <input type="number" placeholder="Год выпуска" class="form-control">
+            <input type="number" placeholder="Год выпуска" class="form-control" name="year">
         </div>
         <div class="mb-3">
             <label for="" class="form-label">Ваше имя</label>
-            <input type="text" placeholder="Иван" class="form-control">
+            <input type="text" placeholder="Иван" class="form-control" name="name">
         </div>
         <div class="mb-3">
             <label for="" class="form-label">Ваш телефон</label>
-            <input type="tel" placeholder="+7 (___)___-__-__" class="form-control">
+            <input type="tel" placeholder="+7 (___)___-__-__" class="form-control" name="phone">
         </div>
         <div class="mb-3">
             <label for="" class="form-label">VIN-номер</label>
-            <input type="text" placeholder="JT153JSG000151888" class="form-control">
+            <input type="text" placeholder="JT153JSG000151888" class="form-control" name="vin">
         </div>
         <div class="mb-3">
             <label for="" class="form-label">Какие запчасти ищете</label>
-            <textarea name="description" id="" rows="3" class="form-control"></textarea>
+            <textarea name="comment" id="" rows="3" class="form-control"></textarea>
         </div>
         <button type="submit" class="btn btn-success">Отправить</button>
     </form>
-    <h2>Популярные запчасти по категориям</h2>
 
 
 @endsection

@@ -6,8 +6,8 @@
     <div class="container">
         <div class="row">
                 @foreach($parts as $part)
-                    <div class="col col-3">
-                        <a href="/catalog/{{$part->id}}">{{$part->name}}</a>
+                    <div class="col col-3 g-3">
+                        <a href="/catalog/{{$part->id}}"><button class="btn btn-primary">{{$part->name}}</button></a>
                     </div>
                 @endforeach
         </div>

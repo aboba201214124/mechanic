@@ -69,14 +69,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    public function reviews()
-    {
-        return $this->hasMany(Review::class);
-
-    }
 
     public function products()
     {
-        return $this->belongsToMany(Product::class);
+        return $this->belongsToMany(Product::class, 'products');
+    }
+    public function cart()
+    {
+         return $this->belongsToMany(Product::class, 'carts')->withPivot('quantity');
+    }
+    public function order()
+    {
+        return $this->hasMany(Order::class);
     }
 }
